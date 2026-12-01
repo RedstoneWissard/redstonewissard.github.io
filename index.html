@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="PLAYZONE – dein Gaming-Hub.">
+  <title>PLAYZONE — Gaming-Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>PLAY<span class="accent">ZONE</span></span></a>
+    <nav><a class="active" href="#spiele">Spiele</a><a href="#info">Info</a></nav>
+    <button id="admin-open" class="outline-button">Admin-Login</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> DEIN GAMING-HUB</p>
+        <h1>DEINE SPIELE.<br><span>DEINE WELTEN.</span></h1>
+        <p class="intro">Alle deine Spiele an einem Ort. Wähle ein Spiel aus und starte direkt auf dessen eigener Webseite.</p>
+        <a class="primary-button" href="#spiele">Spiele entdecken <span>→</span></a>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <div class="hero-core"><b>PLAY</b><strong>ZONE</strong><small>PRESS START</small></div>
+        <span class="float-label label-a">PLAYER 01</span><span class="float-label label-b">READY TO PLAY</span>
+      </div>
+    </section>
+
+    <section id="spiele" class="games-section">
+      <div class="section-head">
+        <div><p class="eyebrow">DEINE BIBLIOTHEK</p><h2>ALLE <span>SPIELE</span></h2></div>
+        <span id="game-count" class="count">LÄDT …</span>
+      </div>
+      <div id="games-grid" class="games-grid">
+        <div class="empty-state">Spiele werden geladen …</div>
+      </div>
+    </section>
+
+    <section id="info" class="info-panel">
+      <p class="eyebrow">GAME ON</p>
+      <h2>FINDE DEIN NÄCHSTES<br><span>ABENTEUER.</span></h2>
+      <p>Diese Spielebibliothek wird privat administriert und öffentlich angezeigt.</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#"><span class="brand-mark">P</span><span>PLAY<span class="accent">ZONE</span></span></a><span>© <span id="year"></span> PLAYZONE</span><span>Gaming starts here.</span></footer>
+
+  <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-card">
+      <button class="modal-close" data-close aria-label="Schließen">×</button>
+      <p class="eyebrow">GESCHÜTZTER BEREICH</p>
+      <h2 id="login-title">ADMIN <span>LOGIN</span></h2>
+      <p class="muted">Nur das freigeschaltete Administratorkonto kann Spiele verwalten.</p>
+      <form id="login-form">
+        <label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required>
+        <label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary-button full" type="submit">Anmelden <span>→</span></button>
+        <p id="login-error" class="error" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <section id="admin-panel" class="admin-panel hidden">
+    <div class="admin-top">
+      <div><p class="eyebrow">PRIVATER BEREICH</p><h2>SPIELE <span>VERWALTEN</span></h2></div>
+      <button id="logout" class="outline-button">Abmelden</button>
+    </div>
+    <form id="game-form" class="game-form">
+      <h3 id="form-heading">Neues Spiel hinzufügen</h3>
+      <input type="hidden" id="game-id">
+      <label for="game-title">Spielname</label><input id="game-title" maxlength="80" required placeholder="z. B. Minecraft">
+      <label for="game-description">Beschreibung</label><textarea id="game-description" maxlength="240" rows="2" placeholder="Kurze Beschreibung"></textarea>
+      <label for="game-url">Webseiten-Adresse (https://…)</label><input id="game-url" type="url" required placeholder="https://example.com">
+      <label for="game-image">Thumbnail</label><input id="game-image" type="file" accept="image/png,image/jpeg,image/webp">
+      <p class="hint">PNG, JPG oder WebP. Maximal 5 MB. Beim Bearbeiten ohne neue Datei bleibt das bisherige Bild erhalten.</p>
+      <div class="form-actions"><button class="primary-button" type="submit">Speichern <span>→</span></button><button id="cancel-edit" class="outline-button hidden" type="button">Abbrechen</button></div>
+      <p id="form-message" class="form-message" aria-live="polite"></p>
+    </form>
+    <div class="admin-list-wrap"><h3>Vorhandene Spiele</h3><div id="admin-list" class="admin-list"></div></div>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
