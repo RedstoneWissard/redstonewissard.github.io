@@ -1,90 +1,340 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d18">
-  <meta name="description" content="PLAYZONE – dein Gaming-Hub.">
-  <title>PLAYZONE — Gaming-Hub</title>
+  <title>PLAYZONE – Gaming Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="config.js"></script>
+  <script src="config.js"></script>
   <script defer src="app.js"></script>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">P</span><span>PLAY<span class="accent">ZONE</span></span></a>
-    <nav><a class="active" href="#spiele">Spiele</a><a href="#info">Info</a></nav>
-    <button id="admin-open" class="outline-button">Admin-Login</button>
-  </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <p class="eyebrow"><span class="dot"></span> DEIN GAMING-HUB</p>
-        <h1>DEINE SPIELE.<br><span>DEINE WELTEN.</span></h1>
-        <p class="intro">Alle deine Spiele an einem Ort. Wähle ein Spiel aus und starte direkt auf dessen eigener Webseite.</p>
-        <a class="primary-button" href="#spiele">Spiele entdecken <span>→</span></a>
-      </div>
-      <div class="hero-graphic" aria-hidden="true">
-        <div class="ring ring-a"></div><div class="ring ring-b"></div>
-        <div class="hero-core"><b>PLAY</b><strong>ZONE</strong><small>PRESS START</small></div>
-        <span class="float-label label-a">PLAYER 01</span><span class="float-label label-b">READY TO PLAY</span>
-      </div>
-    </section>
+<div class="ambient ambient-a"></div>
+<div class="ambient ambient-b"></div>
 
-    <section id="spiele" class="games-section">
-      <div class="section-head">
-        <div><p class="eyebrow">DEINE BIBLIOTHEK</p><h2>ALLE <span>SPIELE</span></h2></div>
-        <span id="game-count" class="count">LÄDT …</span>
-      </div>
-      <div id="games-grid" class="games-grid">
-        <div class="empty-state">Spiele werden geladen …</div>
-      </div>
-    </section>
+<header class="topbar">
 
-    <section id="info" class="info-panel">
-      <p class="eyebrow">GAME ON</p>
-      <h2>FINDE DEIN NÄCHSTES<br><span>ABENTEUER.</span></h2>
-      <p>Diese Spielebibliothek wird privat administriert und öffentlich angezeigt.</p>
-    </section>
-  </main>
+  <a class="brand" href="#">
+    <span class="brand-mark">P</span>
+    <span>PLAY<span class="brand-accent">ZONE</span></span>
+  </a>
 
-  <footer class="footer wrap"><a class="brand" href="#"><span class="brand-mark">P</span><span>PLAY<span class="accent">ZONE</span></span></a><span>© <span id="year"></span> PLAYZONE</span><span>Gaming starts here.</span></footer>
+  <nav>
+    <a href="#games">Spiele</a>
+    <a href="#stats">Statistiken</a>
+  </nav>
 
-  <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
-    <div class="modal-card">
-      <button class="modal-close" data-close aria-label="Schließen">×</button>
-      <p class="eyebrow">GESCHÜTZTER BEREICH</p>
-      <h2 id="login-title">ADMIN <span>LOGIN</span></h2>
-      <p class="muted">Nur das freigeschaltete Administratorkonto kann Spiele verwalten.</p>
-      <form id="login-form">
-        <label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required>
-        <label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required>
-        <button class="primary-button full" type="submit">Anmelden <span>→</span></button>
-        <p id="login-error" class="error" aria-live="polite"></p>
-      </form>
+  <button class="button button-outline" id="adminOpen">
+    Admin
+  </button>
+
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      <span class="pulse"></span>
+      DEINE GAMING-ZENTRALE
     </div>
-  </div>
 
-  <section id="admin-panel" class="admin-panel hidden">
-    <div class="admin-top">
-      <div><p class="eyebrow">PRIVATER BEREICH</p><h2>SPIELE <span>VERWALTEN</span></h2></div>
-      <button id="logout" class="outline-button">Abmelden</button>
-    </div>
-    <form id="game-form" class="game-form">
-      <h3 id="form-heading">Neues Spiel hinzufügen</h3>
-      <input type="hidden" id="game-id">
-      <label for="game-title">Spielname</label><input id="game-title" maxlength="80" required placeholder="z. B. Minecraft">
-      <label for="game-description">Beschreibung</label><textarea id="game-description" maxlength="240" rows="2" placeholder="Kurze Beschreibung"></textarea>
-      <label for="game-url">Webseiten-Adresse (https://…)</label><input id="game-url" type="url" required placeholder="https://example.com">
-      <label for="game-image">Thumbnail</label><input id="game-image" type="file" accept="image/png,image/jpeg,image/webp">
-      <p class="hint">PNG, JPG oder WebP. Maximal 5 MB. Beim Bearbeiten ohne neue Datei bleibt das bisherige Bild erhalten.</p>
-      <div class="form-actions"><button class="primary-button" type="submit">Speichern <span>→</span></button><button id="cancel-edit" class="outline-button hidden" type="button">Abbrechen</button></div>
-      <p id="form-message" class="form-message" aria-live="polite"></p>
-    </form>
-    <div class="admin-list-wrap"><h3>Vorhandene Spiele</h3><div id="admin-list" class="admin-list"></div></div>
+    <h1>
+      Finde dein nächstes<br>
+      <span class="gradient-text">Lieblingsspiel.</span>
+    </h1>
+
+    <p class="hero-copy">
+      Entdecke deine Spielebibliothek.
+      Finde neue Spiele und starte direkt durch.
+    </p>
+
+    <a class="button button-primary hero-button" href="#games">
+      Spiele entdecken <span>↘</span>
+    </a>
+
+    <div class="hero-orbit orbit-one"></div>
+    <div class="hero-orbit orbit-two"></div>
+
   </section>
-  <div id="toast" class="toast" role="status"></div>
+
+  <!-- STATISTIKEN -->
+
+  <section class="stats-strip" id="stats">
+
+    <div>
+      <strong id="statGames">0</strong>
+      <span>Spiele</span>
+    </div>
+
+    <div>
+      <strong id="statViews">0</strong>
+      <span>Aufrufe</span>
+    </div>
+
+    <div>
+      <strong id="statCategories">0</strong>
+      <span>Kategorien</span>
+    </div>
+
+  </section>
+
+  <!-- SPIELEBIBLIOTHEK -->
+
+  <section class="library section" id="games">
+
+    <div class="section-heading">
+
+      <div>
+        <div class="eyebrow">DIE SAMMLUNG</div>
+        <h2>Spiele entdecken</h2>
+      </div>
+
+      <div class="library-count" id="libraryCount">
+        Lade Spiele …
+      </div>
+
+    </div>
+
+    <!-- SUCHE UND FILTER -->
+
+    <div class="toolbar">
+
+      <label class="searchbox">
+        <span>⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Spiel suchen …"
+          autocomplete="off"
+        >
+      </label>
+
+      <select id="categoryFilter" aria-label="Kategorie filtern">
+        <option value="">Alle Kategorien</option>
+      </select>
+
+      <button
+        class="filter-chip"
+        id="favoritesOnly"
+        aria-pressed="false"
+      >
+        ♡ Favoriten
+      </button>
+
+    </div>
+
+    <!-- SPIELE -->
+
+    <div id="gameGrid" class="game-grid">
+      <div class="loading">Spiele werden geladen …</div>
+    </div>
+
+    <p id="emptyState" class="empty-state" hidden>
+      Keine passenden Spiele gefunden.
+    </p>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <span class="brand small">
+    <span class="brand-mark">P</span>
+    PLAY<span class="brand-accent">ZONE</span>
+  </span>
+
+  <span>Deine Spiele. Deine Auswahl.</span>
+
+</footer>
+
+<!-- ADMIN FENSTER -->
+
+<div class="modal-backdrop" id="adminModal" hidden>
+
+  <section
+    class="modal admin-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminTitle"
+  >
+
+    <button
+      class="modal-close"
+      id="adminClose"
+      aria-label="Schließen"
+    >
+      ×
+    </button>
+
+    <div class="eyebrow">VERWALTUNG</div>
+
+    <h2 id="adminTitle">Admin-Bereich</h2>
+
+    <!-- LOGIN -->
+
+    <form id="loginForm" class="stack-form">
+
+      <label>
+        E-Mail
+        <input
+          id="loginEmail"
+          type="email"
+          required
+          autocomplete="username"
+        >
+      </label>
+
+      <label>
+        Passwort
+        <input
+          id="loginPassword"
+          type="password"
+          required
+          autocomplete="current-password"
+        >
+      </label>
+
+      <button class="button button-primary" type="submit">
+        Anmelden
+      </button>
+
+      <p class="form-message" id="loginMessage" role="status"></p>
+
+    </form>
+
+    <!-- ADMIN PANEL -->
+
+    <div id="adminPanel" hidden>
+
+      <div class="admin-toolbar">
+
+        <p id="adminIdentity"></p>
+
+        <button
+          class="button button-outline button-small"
+          id="logoutButton"
+        >
+          Abmelden
+        </button>
+
+      </div>
+
+      <h3 id="gameFormTitle">Spiel hinzufügen</h3>
+
+      <form id="gameForm" class="stack-form">
+
+        <input id="gameId" type="hidden">
+
+        <label>
+          Titel
+          <input id="gameTitle" required maxlength="100">
+        </label>
+
+        <label>
+          Beschreibung
+          <textarea
+            id="gameDescription"
+            rows="2"
+            maxlength="500"
+          ></textarea>
+        </label>
+
+        <label>
+          Spiele-URL
+          <input
+            id="gameUrl"
+            type="url"
+            required
+            placeholder="https://..."
+          >
+        </label>
+
+        <label>
+          Kategorie
+
+          <select id="gameCategory">
+            <option>Action</option>
+            <option>Adventure</option>
+            <option>Arcade</option>
+            <option>Casual</option>
+            <option>Horror</option>
+            <option>Rätsel</option>
+            <option>Rennspiel</option>
+            <option>Simulation</option>
+            <option>Strategie</option>
+            <option>Sport</option>
+            <option>Sonstiges</option>
+          </select>
+        </label>
+
+        <label>
+          Thumbnail
+          <input
+            id="gameThumbnail"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+          >
+        </label>
+
+        <div class="form-actions">
+
+          <button
+            class="button button-primary"
+            type="submit"
+            id="saveGameButton"
+          >
+            Spiel speichern
+          </button>
+
+          <button
+            class="button button-outline"
+            type="button"
+            id="cancelEdit"
+            hidden
+          >
+            Abbrechen
+          </button>
+
+        </div>
+
+        <p class="form-message" id="gameMessage" role="status"></p>
+
+      </form>
+
+      <h3>Vorhandene Spiele</h3>
+
+      <div id="adminGameList" class="admin-game-list"></div>
+
+      <h3>Statistiken</h3>
+
+      <div id="adminStats" class="admin-stats">
+        Statistiken werden geladen …
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
